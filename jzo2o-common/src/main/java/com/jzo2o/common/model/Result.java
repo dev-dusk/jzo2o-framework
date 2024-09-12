@@ -26,13 +26,15 @@ public class Result<T> {
     public static final int FAILED = 1;
 
     public static final byte[] OK_BYTES =
-            String.format("{\"code\":%d,\"message\":\"%s\",\"success\":true,\"result\": null}", SUCCESS, OK).getBytes(StandardCharsets.UTF_8);
+            String.format("{\"code\":%d,\"message\":\"%s\",\"msg\":\"%s\",\"success\":true,\"result\": null,\"data\": null}", SUCCESS, OK, OK).getBytes(StandardCharsets.UTF_8);
     public static final byte[] OK_PREFIX =
-            String.format("{\"code\":%d,\"message\":\"%s\",\"success\":true,\"result\": ", SUCCESS, OK).getBytes(StandardCharsets.UTF_8);
+            String.format("{\"code\":%d,\"message\":\"%s\",\"msg\":\"%s\",\"success\":true,\"result\": ", SUCCESS, OK, OK).getBytes(StandardCharsets.UTF_8);
 
+    public static final byte[] OK_SUFFIX_DATA = ",\"data\": ".getBytes(StandardCharsets.UTF_8);
     public static final byte[] OK_SUFFIX = "}".getBytes(StandardCharsets.UTF_8);
     public static final byte[] OK_STR_PREFIX =
-            String.format("{\"code\":%d,\"message\":\"%s\",\"success\":true,\"result\":\"", SUCCESS, OK).getBytes(StandardCharsets.UTF_8);
+            String.format("{\"code\":%d,\"message\":\"%s\",\"msg\":\"%s\",\"success\":true,\"result\":\"", SUCCESS, OK, OK).getBytes(StandardCharsets.UTF_8);
+    public static final byte[] OK_STR_SUFFIX_DATA = ",\"data\": \"".getBytes(StandardCharsets.UTF_8);
     public static final byte[] OK_STR_SUFFIX = "\"}".getBytes(StandardCharsets.UTF_8);
     public static final String REQUEST_OK = "OK";
     /**
@@ -44,8 +46,10 @@ public class Result<T> {
     private int code;
     @ApiModelProperty(value = "响应消息", example = "OK")
     private String message;
+    private String msg;
     @ApiModelProperty(value = "响应数据")
     private T result;
+    private T data;
     @ApiModelProperty(value = "请求id", example = "1af123c11412e")
     private String requestId;
 
@@ -77,7 +81,9 @@ public class Result<T> {
     public Result(int code, String msg, T data) {
         this.code = code;
         this.message = msg;
+        this.msg = msg;
         this.result = data;
+        this.data = data;
         this.success=true;
     }
 
@@ -118,7 +124,7 @@ public class Result<T> {
         }
         byte b = data[0];
         if (b == 91 || b == 123 || b==34) {//[  {  "
-            return ArrayUtil.addAll(OK_PREFIX, data, OK_SUFFIX);
+            return ArrayUtil.addAll(OK_PREFIX, data,OK_SUFFIX_DATA,data, OK_SUFFIX);
         }
 //        if(StringUtils.isStr(data)){
 //            return ArrayUtil.addAll(OK_PREFIX, data, OK_SUFFIX);
@@ -126,9 +132,9 @@ public class Result<T> {
         //将data转为字符串
         String s = new String(data, StandardCharsets.UTF_8);
         if("false".equals(s) || "true".equals(s) || NumberUtils.isNumber(s)){
-            return ArrayUtil.addAll(OK_PREFIX, data, OK_SUFFIX);
+            return ArrayUtil.addAll(OK_PREFIX, data,OK_SUFFIX_DATA,data, OK_SUFFIX);
         }
-        return ArrayUtil.addAll(OK_STR_PREFIX, data, OK_STR_SUFFIX);
+        return ArrayUtil.addAll(OK_STR_PREFIX, data,OK_STR_SUFFIX_DATA,data, OK_STR_SUFFIX);
     }
     public static byte[] plainError(byte[] data) {
         if(data == null || data.length <= 0){
@@ -136,13 +142,13 @@ public class Result<T> {
         }
         byte b = data[0];
         if (b == 91 || b == 123) {
-            return ArrayUtil.addAll(OK_PREFIX, data, OK_SUFFIX);
+            return ArrayUtil.addAll(OK_PREFIX, data,OK_SUFFIX_DATA,data, OK_SUFFIX);
         }
         //将data转为字符串
         String s = new String(data, StandardCharsets.UTF_8);
         if("false".equals(s) || "true".equals(s) || NumberUtils.isNumber(s)){
-            return ArrayUtil.addAll(OK_PREFIX, data, OK_SUFFIX);
+            return ArrayUtil.addAll(OK_PREFIX, data,OK_SUFFIX_DATA,data, OK_SUFFIX);
         }
-        return ArrayUtil.addAll(OK_STR_PREFIX, data, OK_STR_SUFFIX);
+        return ArrayUtil.addAll(OK_STR_PREFIX, data,OK_STR_SUFFIX_DATA,data, OK_STR_SUFFIX);
     }
 }

@@ -16,12 +16,17 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
     @Override
     public void insertFill(MetaObject metaObject) {
         CurrentUser currentUserInfo = UserContext.currentUser();
-        if (currentUserInfo != null) {
-            this.setFieldValByName("createBy", currentUserInfo.getName(), metaObject);
-        } else {
-
-            this.setFieldValByName("createBy", "SYSTEM", metaObject);
+        if(metaObject.hasSetter("createBy")){
+            Class<?> getterType = metaObject.getGetterType("createBy");
+            if (getterType.equals(String.class)) {
+                if (currentUserInfo != null ) {
+                    this.setFieldValByName("createBy", currentUserInfo.getName(), metaObject);
+                } else {
+                    this.setFieldValByName("createBy", "SYSTEM", metaObject);
+                }
+            }
         }
+
         //有创建时间字段，切字段值为空
         if (metaObject.hasGetter("createTime")) {
             this.setFieldValByName("createTime", LocalDateTime.now(), metaObject);
@@ -42,14 +47,20 @@ public class MyMetaObjectHandler implements MetaObjectHandler {
     public void updateFill(MetaObject metaObject) {
 
         CurrentUser currentUserInfo = UserContext.currentUser();
-        if (currentUserInfo != null) {
-            if (metaObject.hasGetter("updateBy")){
-                this.setFieldValByName("updateBy", currentUserInfo.getName(), metaObject);
+        if(metaObject.hasSetter("updateBy")) {
+            Class<?> getterType = metaObject.getGetterType("updateBy");
+            if (getterType.equals(String.class)) {
+                if (currentUserInfo != null) {
+                    this.setFieldValByName("updateBy", currentUserInfo.getName(), metaObject);
+                }else{
+                    this.setFieldValByName("updateBy", "SYSTEM", metaObject);
+                }
             }
         }
         if (metaObject.hasGetter("updateTime")) {
             this.setFieldValByName("updateTime", LocalDateTime.now(), metaObject);
         }
+
     }
 }
 

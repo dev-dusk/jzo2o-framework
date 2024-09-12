@@ -54,7 +54,7 @@ public class JwtTool {
             JWT jwt = JWT.of(token)
                     .setKey(key);
             Object payload = jwt.getPayload(PAYLOAD_USER_KEY);
-            return BeanUtils.isEmpty(payload) ? null : BeanUtils.copyBean(payload, CurrentUser.class,((originObject, targetObject) -> {
+            return BeanUtils.isEmpty(payload) ? null : BeanUtils.copyBean(payload, CurrentUserInfo.class,((originObject, targetObject) -> {
                 // base64解码
                 if(StringUtils.isNotEmpty(targetObject.getName())) {
                     targetObject.setName(Base64Utils.decodeStr(targetObject.getName()));

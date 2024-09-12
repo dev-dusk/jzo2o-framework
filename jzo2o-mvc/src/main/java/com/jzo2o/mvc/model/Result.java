@@ -17,8 +17,11 @@ public class Result <T> {
     private int code;
     @ApiModelProperty(value = "响应消息", example = "OK")
     private String message;
+    private String msg;
+
     @ApiModelProperty(value = "响应数据")
     private T result;
+    private T data;
     @ApiModelProperty(value = "请求id", example = "1af123c11412e")
     private String requestId;
 
@@ -49,7 +52,9 @@ public class Result <T> {
     public Result(int code, String msg, T data) {
         this.code = code;
         this.message = msg;
+        this.msg = msg;
         this.result = data;
+        this.data = data;
         this.success=true;
         this.requestId = RequestUtils.getValueFromHeader(HeaderConstants.REQUEST_ID);
     }
