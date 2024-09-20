@@ -34,7 +34,7 @@ public class Result<T> {
     public static final byte[] OK_SUFFIX = "}".getBytes(StandardCharsets.UTF_8);
     public static final byte[] OK_STR_PREFIX =
             String.format("{\"code\":%d,\"message\":\"%s\",\"msg\":\"%s\",\"success\":true,\"result\":\"", SUCCESS, OK, OK).getBytes(StandardCharsets.UTF_8);
-    public static final byte[] OK_STR_SUFFIX_DATA = ",\"data\": \"".getBytes(StandardCharsets.UTF_8);
+    public static final byte[] OK_STR_SUFFIX_DATA = "\",\"data\": \"".getBytes(StandardCharsets.UTF_8);
     public static final byte[] OK_STR_SUFFIX = "\"}".getBytes(StandardCharsets.UTF_8);
     public static final String REQUEST_OK = "OK";
     /**
