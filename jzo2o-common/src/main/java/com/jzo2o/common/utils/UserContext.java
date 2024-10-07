@@ -17,10 +17,17 @@ public class UserContext {
      *
      * @return 用户id
      */
-    public static String currentUserId() {
-        return THREAD_LOCAL_USER.get().getIdString();
+    public static Long currentUserId() {
+        return THREAD_LOCAL_USER.get().getId();
     }
-    public static CurrentUser currentUser() {
+    public static String currentUserIdString() {
+        CurrentUser currentUserInfo = THREAD_LOCAL_USER.get();
+        if (currentUserInfo == null){
+            return null;
+        }
+        return currentUserInfo.getIdString();
+    }
+    public static  <T extends CurrentUser> T  currentUser() {
         CurrentUser currentUserInfo = THREAD_LOCAL_USER.get();
         if (currentUserInfo == null){
             return null;

@@ -4,7 +4,7 @@ import com.jzo2o.common.constants.HeaderConstants;
 import com.jzo2o.common.model.CurrentUserInfo;
 import com.jzo2o.common.utils.Base64Utils;
 import com.jzo2o.common.utils.JsonUtils;
-import com.jzo2o.mvc.utils.UserContext;
+import com.jzo2o.common.utils.UserContext;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
